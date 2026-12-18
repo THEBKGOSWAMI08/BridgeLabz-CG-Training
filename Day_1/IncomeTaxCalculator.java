@@ -1,36 +1,34 @@
-import java.util.Locale;
 import java.util.Scanner;
 
-public class IncomeTaxCalculator {
+public class TaxCalculator {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in).useLocale(Locale.US);
-        System.out.print("Annual Taxable Income: Rs ");
-        double income = scanner.nextDouble();
 
-        if (!Double.isFinite(income) || income < 0) {
-            System.out.println("Please enter a valid non-negative income.");
-            return;
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter your income");
+        double income = sc.nextDouble();
+
+        double tax = 0;
+
+        if (income <= 300000) {
+            tax = 0;
+        } else if (income <= 700000) {
+            tax = (income - 300000) * 0.05;
+        } else if (income <= 1200000) {
+            tax = 20000 + (income - 700000) * 0.10;
+        } else {
+            tax = 70000 + (income - 1200000) * 0.15;
         }
 
-        // The first Rs 3,00,000 is tax-free.
-        double baseTax = 0;
-        if (income > 300000) {
-            baseTax += (Math.min(income, 700000) - 300000) * 0.05;
-        }
-        if (income > 700000) {
-            baseTax += (Math.min(income, 1200000) - 700000) * 0.10;
-        }
-        if (income > 1200000) {
-            baseTax += (income - 1200000) * 0.15;
-        }
+        double cess = tax * 0.04;
+        double totalTax = tax + cess;
+        double netSalary = income - totalTax;
 
-        double cess = baseTax * 0.04;
-        double totalTax = baseTax + cess;
-        double netIncome = income - totalTax;
+        System.out.println("Base Tax = " + tax);
+        System.out.println("Cess = " + cess);
+        System.out.println("Total Tax = " + totalTax);
+        System.out.println("Net Salary = " + netSalary);
 
-        System.out.printf(Locale.US, "Base Tax      : Rs %.2f%n", baseTax);
-        System.out.printf(Locale.US, "Cess (4%%)     : Rs %.2f%n", cess);
-        System.out.printf(Locale.US, "Total Tax     : Rs %.2f%n", totalTax);
-        System.out.printf(Locale.US, "Net Take-Home : Rs %.2f%n", netIncome);
+        sc.close();
     }
 }
