@@ -1,3 +1,4 @@
+package Day_3;
 /*
 10. Combined Access Rights Checker (View, Edit, Delete)
 Scenario
