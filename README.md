@@ -8,7 +8,7 @@ This repository documents my daily Java programming practice, problem-solving ap
 
 | Total Days Completed | Total Problems Solved | Last Updated |
 |:---:|:---:|:---:|
-| 3 | 10 | 2026-12-21 |
+| 4 | 15 | 2026-12-23 |
 
 </div>
 
@@ -18,7 +18,8 @@ This repository documents my daily Java programming practice, problem-solving ap
 |---|---|---|---:|---|
 | [Day 1](Day_1/) | 2026-12-18 | Console input, switch statements, progressive calculations, angle calculations, calendar validation | 4 | [View solutions](Day_1/) |
 | [Day 2](Day_2/) | 2026-12-19 | Eligibility decisions, overlap geometry, quadratic equations, cumulative tariffs | 4 | [View solutions](Day_2/) |
-| [Day 3](Day_3/) | 2026-12-21 | Threshold-based mode selection, bitwise permission flags | 2 | [View solutions](Day_3/) |
+| [Day 3](Day_3/) | 2026-12-21 | Academic conversion, utility billing, change-making, threshold modes, bitwise flags | 5 | [View solutions](Day_3/) |
+| [Day 4](Day_4/) | 2026-12-23 | Time rollover, additive priority scoring | 2 | [View solutions](Day_4/) |
 
 ## Day-Wise Learning Journal
 
@@ -149,6 +150,9 @@ The implementation evaluates the rejected category before the approval categorie
 |---|---|---|---|---|
 | 9 | Smart Thermostat Seasonal Energy Mode Selector | Nested conditions, temperature thresholds, character input | Select the summer or winter branch, then classify the temperature into the corresponding operating mode. | [AcTemp.java](Day_3/AcTemp.java) |
 | 10 | Combined Access Rights Checker | Bitwise AND, numeric permission masks | Test each access flag independently against the combined permission code and print a yes/no result. | [CombinedAccessRightsChecker.java](Day_3/CombinedAccessRightsChecker.java) |
+| 11 | University Ending Score and Honors Converter | Average, percentage conversion, compound conditions | Calculate the three-mark average and 10-point score, then enforce subject floors before assigning the academic standing. | [UniversityScoreConverter.java](Day_3/UniversityScoreConverter.java) |
+| 12 | Water Supply Commercial Bill Calculator | Progressive slabs, percentage levy, rebate | Calculate usage charge across three slabs, then apply a conservation rebate or high-usage levy where applicable. | [WaterSupplyBill.java](Day_3/WaterSupplyBill.java) |
+| 13 | Exact Change Breakdown | Greedy breakdown, remainder arithmetic, arrays | Start with the largest denomination and repeatedly calculate and subtract the number of notes or coins required. | [ExactChangeBreakdown.java](Day_3/ExactChangeBreakdown.java) |
 
 ### What I Learned
 
@@ -187,6 +191,62 @@ The `&` operation keeps only bits shared by the code and the flag. Because each 
 
 </details>
 
+<details>
+<summary><strong>Day 04 — Arrival Time Rollover and Parcel Priority Scoring (2 Problems)</strong></summary>
+
+### Problems Solved
+
+| # | Problem Name | Concepts Applied | Approach | Solution |
+|---|---|---|---|---|
+| 14 | Train Arrival Calculator | Time parsing, modular arithmetic, day rollover | Convert the departure clock time and travel duration to total minutes, then divide by 1440 to obtain elapsed days and split the remainder into arrival hour and minute. | [TrainArrivalCalculator.java](Day_4/TrainArrivalCalculator.java) |
+| 15 | Parcel Priority Assigner | Independent conditions, additive scoring, tier thresholds | Add the applicable parcel and distance points, then classify the resulting score as urgent, fast, or standard. | [ParcelPriorityAssigner.java](Day_4/ParcelPriorityAssigner.java) |
+
+### What I Learned
+
+- Total minutes provide a simple representation for clock-time calculations that cross midnight.
+- Integer division and the modulo operator separate a time plus duration into day count and remaining clock time.
+- Multiple independent shipment attributes can contribute to one additive priority score.
+- Tier boundaries should be checked from highest to lowest so that a score cannot fall into more than one category.
+
+### Interesting Approaches
+
+**Time rollover calculation**
+
+The departure time and duration are combined into one total:
+
+```java
+int totalMinutes = (hour * 60 + minute) + duration;
+int daysAhead = totalMinutes / 1440;
+int remainingMinutes = totalMinutes % 1440;
+```
+
+This handles arrivals on the next day and beyond. The remaining minutes are converted back to an hour and minute, and zero-padding keeps the output in `HH:MM` format.
+
+**Additive priority scoring**
+
+Each parcel attribute is checked independently, allowing fragile, perishable, express, and long-distance shipments to accumulate points:
+
+```java
+if (fragile.equalsIgnoreCase("Yes")) score += 40;
+if (perishable.equalsIgnoreCase("Yes")) score += 50;
+if (express.equalsIgnoreCase("Yes")) score += 30;
+if (distance > 200) score += 20;
+```
+
+### Problem of the Day
+
+**[Train Arrival Calculator](Day_4/TrainArrivalCalculator.java)** is the strongest problem of this day because it combines string parsing, unit conversion, modular arithmetic, and conditional output formatting.
+
+### Mistakes, Observations and Takeaways
+
+| Observation | Takeaway |
+|---|---|
+| A negative or malformed departure duration can produce unexpected or invalid time output. | Departure values should be validated before conversion. |
+| Parsing the time as a `String` requires a colon between the hour and minute. | Input validation should reject missing or malformed time formats. |
+| The parcel tier is based on a score, so independent priority features must not overwrite earlier additions. | Additive point systems are easier to maintain than a chain of mutually exclusive decisions. |
+
+</details>
+
 ## Concept Evolution
 
 | Concept | First Encountered | Practical Application |
@@ -202,6 +262,8 @@ The `&` operation keeps only bits shared by the code and the flag. Because each 
 | Discriminant-based classification | Day 02 | Real, repeated, or complex quadratic roots |
 | Independent threshold accumulation | Day 02 | Room tariff additions and final nightly cost |
 | Bitwise flags | Day 03 | View, edit, and delete permission decoding |
+| Time parsing and rollover | Day 04 | Arrival clock time and elapsed-day calculation |
+| Additive scoring | Day 04 | Parcel urgency tier calculation |
 
 ## Concepts Worth Revisiting
 
@@ -211,3 +273,4 @@ The `&` operation keeps only bits shared by the code and the flag. Because each 
 | Boundary conditions | Day 01, Day 02 | Calendar limits, exact surcharge thresholds, and ordered eligibility ranges require precise comparisons. |
 | Quadratic equations with special coefficients | Day 02 | The current root formula should also handle `a == 0` as a linear equation. |
 | Bitwise permission masks | Day 03 | Mask ranges, combined flags, and validation are useful for access-control problems. |
+| Clock rollover and duration arithmetic | Day 04 | Total-minute conversion and modulo-based day splitting should be revisited with invalid and extended-duration inputs. |
